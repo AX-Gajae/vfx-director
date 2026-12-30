@@ -18,6 +18,10 @@ Those references define the production vocabulary; this file owns review finding
 - Compare actual travel with calibrated forward direction, cadence and stride.
   Preserve intentional sideways/backward steps; stopped workers must not keep
   marching on a free-running clock.
+- Follow the arrival through the next useful action. Distinguish a motivated
+  wait from a stall followed by a rush. When a long garment hides the stride,
+  check the shoe and front hem against each weight transfer. Use the
+  [matched-view checks](matched-motion-review.md) for ambiguous poses.
 - Inspect the sole, not only the ankle point, against the real support surface.
   Check knee bend and pelvis height against limb proportions and reach.
 - Look for preparatory weight transfer, heel-to-toe roll, toe-off, landing,
