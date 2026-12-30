@@ -22,9 +22,24 @@
   Stage explicit source directories; never force-add `.local`, raw media or secrets.
 - Report what was actually verified. GPU discovery, job success and physical/acting quality are separate facts.
 
+## Finish the requested work
+
+- Optimize time to a complete, verified result. Use the latest request to identify all outputs, locked
+  choices and necessary checks. Reuse valid work. Go directly to the shortest authorized action
+  that resolves an outstanding requirement, then continue until the complete scope is delivered.
+- For a clear fix, perform the fix directly. Check the affected interval, its boundaries and the
+  delivered version. Do not repeat sourcing, planning, rendering or analysis without a reason.
+  When a method stalls, change the method. Keep working on independent outputs while one is blocked.
+- Prediction and replay are optional research activities. Never wait for a forecast, a hypothetical
+  preference or a simulated response to proceed. Apply live user instructions directly. Retain
+  existing authorization boundaries, especially for paid, destructive or external operations.
+- For multiple recorded outputs, `python vfx.py crew BACKEND next --state PATH` shows verified work
+  and remaining gaps. Skip this command and any new bookkeeping when the next action is clear.
+  Do not require the user to fill a template. A handoff or route alone does not finish a task.
+
 ## Production handoffs
 
-- Run `python vfx.py crew BACKEND STAGE [--specialist NAME] [--state PATH]` for the current request.
+- For stage selection use `python vfx.py crew BACKEND STAGE [--specialist NAME] [--state PATH]` for the current request.
   Read only the returned skill paths and relevant references. Use the named role's task and return fields.
   If delegation is requested and available, send that packet to the matching project agent.
   Otherwise perform the same role directly. Only the parent edits the production state.

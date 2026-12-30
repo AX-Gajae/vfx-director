@@ -166,7 +166,8 @@ class ReplayTests(unittest.TestCase):
         self.assertEqual(score["rule_baseline"]["action_matches"], 1)
         self.assertEqual(score["rule_baseline"]["action_and_cues_matches"], 0)
         self.assertEqual(score["rule_baseline"]["results"][0]["missed"][0][-1], "gaze_timing")
-        self.assertEqual(read_json(self.state)["next_action"]["keep"], ["hand rise onset"])
+        self.assertEqual(read_json(self.state)["decisions"][-1]["keep"], ["hand rise onset"])
+        self.assertIsNone(read_json(self.state)["next_action"])
         self.call("feedback", self.reply, "--revision", 2, code=2)
 
     def test_both_exact_and_empty_outcomes(self):

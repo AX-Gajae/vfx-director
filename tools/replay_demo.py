@@ -24,11 +24,11 @@ def demo(source, dest):
     shutil.copyfile(source / "scoped-reply.json", dest / "reply.json")
     response = replay.run(SimpleNamespace(action="feedback", state=state, revision=1, input=dest / "reply.json"))
     score = replay.run(SimpleNamespace(action="score", state=state))
-    return dict(shot=source.name, owners=[first["agent"], second["agent"], response["next_action"]["agent"]],
+    return dict(shot=source.name, owners=[first["agent"], second["agent"]],
                 review_skills=first["skills"], prediction=review["prediction"]["signals"],
                 comparison=score["rule_baseline"]["results"][0],
                 scoped=score["predictions"][0]["cases"][0],
-                next_action=response["next_action"])
+                user_feedback={k: response["record"][k] for k in ("keep", "change")})
 
 
 if __name__ == "__main__":

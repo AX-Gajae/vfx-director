@@ -6,6 +6,11 @@ See the [production guide](director.ko.md) for runnable examples.
 
 `tools/sample_motion.py` samples named Blender markers. `motion.py` measures within the supplied scope. `replay.py` appends a versioned check and a subsequent decision to the same film state. The rule baseline is separate from the optional first-response packet. The decisions module grades retention, edits and requested views with explicit missingness. The [protocol](decision-method.ko.md) describes the versioned contract. No provider calls are made in this loop.
 
+The parent continues through the requested deliverables without waiting for a prediction.
+`crew BACKEND next --state FILE` checks the optional output list in the existing film state,
+reuses hash-bound evidence and selects the first unresolved task. Explicit stages remain available.
+Replay writes checks and decisions without modifying the production stage or next action.
+
 ## One route, one stage, one project record
 
 ```text

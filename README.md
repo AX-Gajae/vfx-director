@@ -14,7 +14,7 @@ Blender와 생성형 영상 도구를 연결해 검수 가능한 결과물로 �
   <img alt="Source workspace" src="https://img.shields.io/badge/Workspace-Source-475569?style=flat-square">
 </p>
 
-[에이전트와 판단 재현](docs/director.ko.md) · [시작하기](#quick-start) · [제작 흐름](#workflow) · [스킬 13개](#skills) · [Kimodo 현황](#kimodo) · [실행 가이드](#generation) · [문서](#docs)
+[작업 재개와 검증](docs/director.ko.md) · [시작하기](#quick-start) · [제작 흐름](#workflow) · [스킬 13개](#skills) · [Kimodo 현황](#kimodo) · [실행 가이드](#generation) · [문서](#docs)
 
 <img src="docs/assets/readme/hero.svg" width="100%" alt="VFX Skills 시스템 지도: 현재 요청과 기존 기록에서 Blender, Higgsfield, Hybrid 경로를 선택하고 실제 후보 검수와 기술 납품으로 연결합니다.">
 
@@ -26,34 +26,27 @@ Blender와 생성형 영상 도구를 연결해 검수 가능한 결과물로 �
 
 [yc9954/vfx-skills](https://github.com/yc9954/vfx-skills)에서 포크한 제작 워크스페이스입니다. **에이전트 8개와 스킬 13개**를 현재 작업에 맞춰 연결합니다. 레퍼런스 선택부터 프레임 검수와 실제 수정 요청까지 한 숏의 판단 근거를 따라갈 수 있습니다.
 
-## 사용자 판단을 재현하는 방법
+## 필요한 작업부터 시작하기
 
-동작 검사, 첫 답변 예측, 실제 작업 결정을 분리합니다. **유지할 것·바꿀 것·더 보고 싶은 화면**을 함께 기록하고, 배우·속성·방향·구간까지 맞았는지 비교합니다. 기술 검사만 실행한 경우에는 사용자 예측 점수를 만들지 않습니다.
-
-[의사결정 검증 절차와 이전 기록 호환성](docs/decision-method.ko.md) · [예측 입력](examples/replay/turn/prediction.json) · [첫 답변 기록](examples/replay/turn/scoped-reply.json)
-
-## 1분 데모
-
-Python 3.10 이상으로 저장소 루트에서 실행하세요. 외부 계정이나 Blender 없이 합성 예제 두 개를 검수합니다.
+**요청한 산출물을 빠짐없이 확인하고, 이미 검증한 부분은 재사용합니다.** 수정할 대상이 분명하면 해당 작업으로 바로 들어갑니다. 예를 들어 손목 동작만 고치는 경우에는 카메라와 타이밍을 유지하고 해당 구간과 앞뒤 연결을 검수합니다.
 
 ```sh
-python tools/replay_demo.py
+python vfx.py crew blender build --specialist human_motion
 ```
 
-| 예제 | 검수 결과 | 다음 작업 |
-| --- | --- | --- |
-| 발을 딛고 돌기 | 왼발 지지가 늦고 고정점이 2.1 mm 움직임 | 카메라를 유지하고 지지 순서와 발 밀림 수정 |
-| 레버 받기 | 손목 꺾임은 감지했지만 시선 타이밍은 놓침 | 손을 올리는 시점은 보존하고 손목과 시선을 따로 검토 |
-
-데모에는 **합성 좌표, 미리 작성한 예측과 모의 피드백**을 사용합니다. 개인의 실제 판단 정확도를 측정한 결과는 아닙니다.
+여러 결과물이 있는 프로젝트는 남은 일을 먼저 확인할 수 있습니다.
 
 ```sh
-python vfx.py crew blender review --specialist human_motion --specialist decision --state examples/replay/turn/film_state.json
+python vfx.py crew higgsfield next --state examples/finish/film_state.json
 ```
 
-`crew`는 담당 에이전트, 읽을 스킬 경로, 입력 버전, 다음 단계에 전달할 내용을 출력합니다. 이 예제는 `vfx_reviewer`에 동작 인과관계·인체 역학·판단 재현 스킬을 연결합니다. 에이전트 실행과 유료 작업은 자동으로 시작하지 않습니다.
+[이 예제](examples/finish/film_state.json)에서는 동작표와 영상 프롬프트가 필요합니다. 동작표는 이미 검증됐으므로 프롬프트 작성에 필요한 `visual-video`만 선택합니다. `progress.remaining`에는 남은 작업 전체가 표시됩니다. 이 명령은 읽기 전용이며 실제 생성이나 결제를 시작하지 않습니다.
 
-[수정 전후를 같은 프레임으로 비교하기](docs/director.ko.md#동작-수정-전후-비교) · [역할별 인계와 실제 장면 사용법](docs/director.ko.md) · [에이전트 구성](config/crew.json) · [스킬 경로](config/workflow.json) · [검수용 예제](examples/replay)
+[작업 재개와 완료 조건](docs/director.ko.md) · [같은 프레임에서 수정 전후 비교](docs/director.ko.md#동작-수정-전후-비교) · [에이전트](config/crew.json) · [스킬](config/workflow.json)
+
+### 선택 기능인 판단 예측 실험
+
+[첫 반응 예측과 채점](docs/decision-method.ko.md)은 별도 실험입니다. `python tools/replay_demo.py`로 합성 사례를 확인할 수 있습니다. 실험 기록은 진행 중인 제작 단계와 다음 작업을 변경하지 않습니다.
 
 ## 한눈에 보는 네 가지 역할
 

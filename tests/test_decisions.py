@@ -62,7 +62,8 @@ class DecisionTests(unittest.TestCase):
         self.assertEqual(scores["axes"]["request_view"]["coverage"], 0)
         self.assertIsNone(scores["exact_rate"])
         self.assertEqual(self.state["stage"], "review")
-        self.assertTrue(self.state["next_action"]["request_view"])
+        self.assertTrue(self.state["decisions"][-1]["signals"]["request_view"])
+        self.assertIsNone(self.state["next_action"])
 
     def test_unknown_is_not_negative(self):
         self.reply["signals"]["change"] = None

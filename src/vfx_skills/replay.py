@@ -149,8 +149,7 @@ def freeze(state, path, notes, prediction=None):
                at=recorded, input_digest=digest(notes), **report)
     row["seal"] = seal(row)
     state["checks"].append(row)
-    state.update(stage="feedback", next_action={"agent": "vfx_editor", "check": row["id"],
-                                               "task": "Compare only when actual feedback is available."})
+    # Evaluation is optional. It never parks production waiting for a reply.
     return row
 
 
@@ -189,16 +188,8 @@ def actual(state, path, reply):
         decision.update(decisions.validate_response(row, reply, decision["at"]))
         decision["seal"] = digest(decision)
     state["decisions"].append(decision)
-    # Prioritize a requested diagnostic view over any proposed edit.
-    view = decision.get("signals", {}).get("request_view")
-    revise = decision["action"] == "revise" and not view
-    state.update(stage="plan" if revise else "review",
-                 next_action={"agent": "vfx_director" if revise else "vfx_reviewer",
-                              "keep": decision["keep"], "change": decision["change"],
-                              "task": "Scope the repair and retest" if revise
-                              else "Reconcile uncovered checks with the brief"})
-    if view:
-        state["next_action"].update(request_view=view, task="Review the requested view before editing")
+    # Even a retrospective label may describe a real edit. Keep it as evidence
+    # without replacing the user's current production instructions.
     return decision
 
 
@@ -260,6 +251,6 @@ def run(args):
                 result = freeze(state, args.state.resolve(), data, read_json(prediction) if prediction else None)
             else:
                 result = actual(state, args.state.resolve(), data)
-            return dict(revision=args.revision + 1, record=result, next_action=state["next_action"])
+            return dict(revision=args.revision + 1, record=result, next_action=state.get("next_action"))
     except (TypeError, AttributeError, OverflowError) as exc:
         raise ValueError(f"Invalid review data: {exc}") from exc

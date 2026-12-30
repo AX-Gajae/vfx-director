@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "revision": 0,
+  "updated_at": null,
+  "brief": {
+    "request": "Deliver a three-beat action sheet and a matching video prompt. Keep the camera fixed. No generation.",
+    "deliverable": "Two text files",
+    "outputs": [
+      {
+        "id": "beats-v1",
+        "stage": "storyboard",
+        "checks": [
+          "beat-order"
+        ]
+      },
+      {
+        "id": "prompt-v1",
+        "stage": "prompt",
+        "checks": [
+          "prompt-scope"
+        ]
+      }
+    ]
+  },
+  "stage": "storyboard",
+  "current": {
+    "reference": null,
+    "scene": null,
+    "candidate": null
+  },
+  "artifacts": [
+    {
+      "id": "beats-v1",
+      "path": "beats.md",
+      "sha256": "b4903a0f8cebfb434b9354315a2f77d86a6189fea462c7ff3c61ee900239a778"
+    }
+  ],
+  "checks": [
+    {
+      "id": "beat-order",
+      "category": "storyboard",
+      "targets": [
+        "beats-v1"
+      ],
+      "sha256": "b4903a0f8cebfb434b9354315a2f77d86a6189fea462c7ff3c61ee900239a778",
+      "currency": "current",
+      "verdict": "verified_for_scope",
+      "coverage": "All three action beats in the text",
+      "evidence": "The sheet lists the stop, visible offer and gaze before receipt in order."
+    }
+  ],
+  "decisions": [],
+  "changes": [],
+  "runs": [],
+  "budget": null,
+  "open_issues": [],
+  "next_action": null,
+  "backend": "higgsfield"
+}

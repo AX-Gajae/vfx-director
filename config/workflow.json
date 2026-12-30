@@ -53,6 +53,8 @@
     "decision": "shot-decision-replay"
   },
   "rules": [
+    "Finish every requested deliverable. Reuse verified work and address only the remaining gaps.",
+    "Decision replay is opt-in. No forecast, prediction score or simulated reply blocks production.",
     "Preserve the user's backend and complete deliverable; do not replace a requested film with a pilot.",
     "Follow the user's preparation method. Blender previs is optional, never an implicit prerequisite for images or generation.",
     "For this tabletop series, remove/review each single-plate background before four-seat foreground placement and selected-background composition; reuse a validated cutout for a repeated source.",

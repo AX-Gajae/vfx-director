@@ -1,25 +1,21 @@
-# 한 숏의 제작 판단을 다시 따라가기
+# 요청한 결과물을 빠짐없이 완성하기
 
-이 가이드는 작업자가 레퍼런스를 고른 이유에서 출발해 다음 수정의 범위를 정하는 과정을 다룬다. 재생 예제에는 가상의 인물과 좌표만 넣었다. 원본 대화, 영상, 장면 파일과 계정 정보는 프로젝트 로컬에 둔다.
+현재 요청과 납품 범위를 먼저 확인한다. 필요한 작업이 명확하면 바로 수행한다. 예를 들어 코덱만 바꿀 때는 검증된 마스터를 재인코딩하고 출력 파일을 검사한다. 안무나 연기를 다시 만들 필요가 없다. 과거 작업은 좋은 결과를 재사용하고 같은 실수를 피하는 데 쓴다.
 
-## 먼저 실행하기
-
-Python 3.10 이상이 있는 저장소 루트에서 실행한다. Windows에서는 설치된 환경에 따라 `python` 대신 `py -3`를 쓴다.
+## 작업을 재개할 때
 
 ```sh
-python tools/replay_demo.py
-python vfx.py crew blender review --specialist human_motion --specialist decision --state examples/replay/receive/film_state.json
-python vfx.py review inspect examples/replay/turn/film_state.json examples/replay/turn/observations.json
+python vfx.py crew higgsfield next --state examples/finish/film_state.json
 ```
 
-첫 명령은 임시 폴더에 합성 입력과 미리 작성한 예측을 복사한다. 예측을 기록한 뒤 모의 답변을 복사해 비교하고 임시 폴더를 정리한다. 나머지 두 명령은 읽기 전용이다. 결과의 `read`는 담당자가 읽을 파일, `return_fields`는 인계할 내용이다.
+[예제](../examples/finish/film_state.json)는 동작표가 준비됐고 프롬프트가 남은 경우다. `progress.verified`는 재사용할 항목, `remaining`은 남은 작업 전체, `focus`는 요청 순서상 첫 작업이다. 작업이 막히면 독립적으로 진행 가능한 다른 항목부터 처리한다. `crew`는 경로와 담당자를 안내한다. 상위 에이전트가 실제 작업과 검수를 끝내고 사용자에게 전달한다.
 
-| 합성 숏 | 관측과 판단 | 모의 피드백을 대조하면 |
-| --- | --- | --- |
-| [회전](../examples/replay/turn/observations.json) | 왼발이 고정돼야 하는 구간의 기준점이 2.1 mm 이동한다. 오른발이 11프레임에 들리고 왼발은 12프레임에 안정된다. | 모의 검토자는 카메라를 유지하고 지지 전환 순서와 발 밀림을 고치라고 했다. 두 항목이 일치한다. |
-| [레버 받기](../examples/replay/receive/observations.json) | 손이 먼저 올라가고 오른 손목의 방향 변화가 기준을 넘는다. 전완 방향을 이전 프레임으로 고정해도 각도가 크다. | 모의 검토자는 손목과 시선을 모두 지적한다. 시선은 입력에 없어 `missed`에 남는다. |
+- 간단한 작업에서는 별도 등록 없이 해당 단계로 바로 간다. 기존 상태에 `brief.outputs`가 없으면 `next`는 저장된 단계를 사용한다. 이전 실험이 `feedback`에 멈췄다면 현재 시안이 있을 때 검수로, 없을 때 기획으로 연결한다.
+- 여러 결과물을 추적한다면 에이전트가 기존 `film_state.json`의 `brief.outputs`에 요청 순으로 각 산출물의 `id`, 제작 `stage`, 완료에 필요한 검사 ID 목록 `checks`를 지정한다. 파일을 만들면 같은 ID를 `artifacts`에 등록한다. 검사 ID는 버전별로 구분한다.
+- 실제 파일의 해시, 검사 대상 ID와 해시, `current` 상태, 검수 범위와 근거, `verified_for_scope` 판정을 확인한다. 범위가 바뀌면 해당 검사만 갱신한다. 예측 결과가 납품 검사로 쓰이지 않는다. 파일이 바뀌면 버전을 대조하고 누락됐으면 기존 작업이나 저장본부터 확인한다.
+- 모든 항목과 필수 검사가 유효하고 `open_issues`가 비어야 `ready_for_handoff`가 참이다. 등록한 범위에서의 전달 준비 상태다. 실제 요청과 누락이 없는지 대조하고 파일을 전달한다. 공개, 결제, 재시도 권한은 그대로 유지한다.
 
-이 예제는 오류와 누락이 드러나는지 검사한다. 실제 사용자의 취향 예측 정확도를 추정하려면 당사자의 시간순 미공개 답변이 필요하다.
+우선 지표는 **요청부터 검증된 전체 결과물을 전달하기까지의 시간**이다. 비슷한 범위의 작업에서 미납 항목, 재작업 횟수와 비용도 함께 비교한다. 검수를 생략하거나 일부만 전달한 경우에는 완성 시간으로 집계하지 않는다. 실제 사용자 피드백은 바로 작업에 반영한다. 의사결정 순서를 재현하거나 예측 답변을 기다릴 필요가 없다.
 
 ## 누가 무엇을 넘기는가
 
@@ -93,7 +89,7 @@ python skills/animation-causality-review/scripts/compare_motion.py before.mp4 af
 - 영상 크기, 프레임률, 시간 간격과 구간 길이를 검사한다. 실제 카메라와 촬영 배율, 입력한 시작 번호가 맞는지는 작업자가 확인한다. 결과는 무음 검수본이며 기존 출력을 덮어쓰지 않는다.
 - [검수 기준과 수정 요청 방식](../skills/animation-causality-review/references/matched-motion-review.md) · [비교 도구](../skills/animation-causality-review/scripts/compare_motion.py)
 
-## 기존 film_state.json에 기록하기
+## 선택 실험으로 첫 반응 기록하기
 
 [기본 상태](../skills/miniature-film-director/assets/film-state.template.json)에 현재 후보 ID를 지정한다. `artifacts`의 같은 ID에 상태 파일 기준 경로와 SHA-256을 기록한다. 측정 JSON의 `target`과 `sha256`이 일치해야 한다. [최소 예시](../examples/replay/turn/film_state.json)를 참고한다. 공용 예제를 수정하지 말고 개인 작업 폴더에서 실행한다.
 

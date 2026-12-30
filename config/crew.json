@@ -4,11 +4,11 @@
       "plan"
     ],
     "description": "Turn the latest brief and preserved decisions into a backend-specific shot contract.",
-    "task": "Name the audience and deliverable, the reference properties to carry over, each actor's objective, and the event that motivates each change. Decide image-first or optional previs from the request. Isolate the smallest unresolved question.",
+    "task": "Start with the requested deliverables, constraints and acceptance criteria. Reuse working assets. Choose the shortest supported route to the first gap. Plan only unresolved choices affecting output. Continue through verification and handoff without waiting for a prediction. Honor the selected backend and preparation method.",
     "outputs": [
-      "shot contract with scale, event order and timing",
-      "locked choices and open questions",
-      "next supported stage"
+      "requested deliverables and required checks",
+      "reusable results and unresolved constraints",
+      "next actionable gap and owner"
     ]
   },
   "vfx_researcher": {
@@ -80,7 +80,7 @@
       "feedback"
     ],
     "description": "Reconcile the frozen forecast with real feedback and scope the next edit.",
-    "task": "Label the first actual reply independently before opening predictions. Separate explicit retention, changes and view requests. Mark unknown axes. Reconcile the saved labels with the frozen prediction only after recording them. Route inspection before editing when a view is requested. Reopen affected checks only. No implied approval.",
+    "task": "For an explicit evaluation, label the real first reply before seeing the prediction. Separate retention, changes and view requests, then compare. Return findings to the parent. A historical prediction or reply cannot redirect current work.",
     "outputs": [
       "source and target version",
       "keep, change, missed cues and rationale",

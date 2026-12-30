@@ -19,7 +19,7 @@ def main():
     route.add_argument("--specialist", action="append", default=[])
     dispatch = commands.add_parser("crew", help="Read-only agent and skill handoff")
     dispatch.add_argument("backend")
-    dispatch.add_argument("stage")
+    dispatch.add_argument("stage", help="Known stage, or next with --state for unfinished work")
     dispatch.add_argument("--specialist", action="append", default=[])
     dispatch.add_argument("--state", type=Path)
     replay.add_commands(commands)
