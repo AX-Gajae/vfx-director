@@ -3,7 +3,8 @@
   "skills": [
     "miniature-film-director", "film-reference-breakdown", "visual-image", "visual-video",
     "animation-causal-staging", "character-performance-animation", "human-motion-biomechanics", "food-vfx-director",
-    "blender-contact-animation", "blender-seedance-handoff", "animation-causality-review", "film-render-delivery"
+    "blender-contact-animation", "blender-seedance-handoff", "animation-causality-review", "film-render-delivery",
+    "shot-decision-replay"
   ],
   "routes": {
     "higgsfield": {
@@ -15,6 +16,7 @@
       "prompt": ["visual-video"],
       "generate": ["blender-seedance-handoff"],
       "review": ["animation-causality-review", "film-render-delivery"],
+      "feedback": ["shot-decision-replay"],
       "deliver": ["film-render-delivery"]
     },
     "blender": {
@@ -25,6 +27,7 @@
       "build": ["blender-contact-animation"],
       "review": ["animation-causality-review"],
       "render": ["film-render-delivery"],
+      "feedback": ["shot-decision-replay"],
       "deliver": ["film-render-delivery"]
     },
     "hybrid": {
@@ -38,6 +41,7 @@
       "generate": ["blender-seedance-handoff"],
       "review": ["animation-causality-review", "film-render-delivery"],
       "render": ["film-render-delivery"],
+      "feedback": ["shot-decision-replay"],
       "deliver": ["film-render-delivery"]
     }
   },
@@ -45,7 +49,8 @@
     "causal_staging": "animation-causal-staging",
     "acting": "character-performance-animation",
     "human_motion": "human-motion-biomechanics",
-    "food": "food-vfx-director"
+    "food": "food-vfx-director",
+    "decision": "shot-decision-replay"
   },
   "rules": [
     "Preserve the user's backend and complete deliverable; do not replace a requested film with a pilot.",

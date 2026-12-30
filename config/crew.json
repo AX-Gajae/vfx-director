@@ -1,0 +1,102 @@
+{
+  "vfx_director": {
+    "stages": [
+      "plan"
+    ],
+    "description": "Turn the latest brief and preserved decisions into a backend-specific shot contract.",
+    "task": "Name the audience and deliverable, the reference properties to carry over, each actor's objective, and the event that motivates each change. Decide image-first or optional previs from the request. Isolate the smallest unresolved question.",
+    "outputs": [
+      "shot contract with scale, event order and timing",
+      "locked choices and open questions",
+      "next supported stage"
+    ]
+  },
+  "vfx_researcher": {
+    "stages": [
+      "reference"
+    ],
+    "description": "Trace visual sources and separate reference observations from adoption decisions.",
+    "task": "Start with the user's assets. If more evidence is needed and permitted, derive a precise query from the missing motion, physical setup and camera angle. Record search method, source, accessible timestamp or frame and why a property was adopted or rejected. Do not treat search results as observed footage.",
+    "outputs": [
+      "source IDs, query or supplied origin and access status",
+      "time-coded observation and limitation",
+      "adopt or reject with reason and intended shot"
+    ]
+  },
+  "vfx_designer": {
+    "stages": [
+      "image",
+      "storyboard",
+      "prompt"
+    ],
+    "description": "Translate the selected references and motion contract into frames, boards or prompts.",
+    "task": "Respect the selected preparation method. Identify character, plate, lens, scale and lighting locks, then specify the starting support, trigger, transfer and end pose. Reuse accepted material. Name exactly which image or prompt changes.",
+    "outputs": [
+      "versioned frame, board or prompt specification",
+      "continuity constraints and reference IDs",
+      "next inspection or generation input"
+    ]
+  },
+  "vfx_motion": {
+    "stages": [
+      "previs",
+      "build"
+    ],
+    "description": "Plan or implement scoped Blender movement and contact corrections.",
+    "task": "Use the saved scene and evaluated surfaces where available. Identify actors, space and units. Compare authored controls, evaluated joints, contact surfaces and screen read through adjacent frames. Change only the failed interval, preserve accepted timing and verify at playback speed. Report what actually ran.",
+    "outputs": [
+      "scene version and input IDs",
+      "tool, method, settings and observed result",
+      "before and after frame ranges with exclusions"
+    ]
+  },
+  "vfx_producer": {
+    "stages": [
+      "generate"
+    ],
+    "description": "Prepare generation inputs, audit receipts and reconcile attempts without automatic submission.",
+    "task": "Return a request plan and evidence from existing receipts. Separate input readiness, estimate, authorization, actual attempt, provider status and billed cost. A pending or ambiguous attempt requires reconciliation. Leave any external operation to the parent under the original authorization.",
+    "outputs": [
+      "versioned provider inputs and reference order",
+      "cost and attempt status with evidence",
+      "unresolved dependencies"
+    ]
+  },
+  "vfx_reviewer": {
+    "stages": [
+      "review"
+    ],
+    "description": "Assess causal order, acting and contact against the actual shot and route a bounded repair.",
+    "task": "Inspect the transition at speed and on adjacent frames. Distinguish measured world motion from camera-relative change. List counterexamples and missing evidence. When asked to predict feedback, use only the pre-feedback packet. Return a separate forecast with issue and actor, never approval.",
+    "outputs": [
+      "artifact ID and frame evidence by actor and coordinate space",
+      "observed issue, possible cause and alternative explanation",
+      "what to preserve, smallest correction and retest"
+    ]
+  },
+  "vfx_editor": {
+    "stages": [
+      "feedback"
+    ],
+    "description": "Reconcile the frozen forecast with real feedback and scope the next edit.",
+    "task": "Read the actual source only after the forecast is frozen. Preserve accepted elements, attach changed elements to exact actors and intervals, record surprises and distinguish continue, revise and ask. Reopen only affected checks. Do not infer final acceptance.",
+    "outputs": [
+      "source and target version",
+      "keep, change, missed cues and rationale",
+      "next owner, affected checks and proposed retest"
+    ]
+  },
+  "vfx_delivery": {
+    "stages": [
+      "render",
+      "deliver"
+    ],
+    "description": "Check render settings and technical delivery separately from creative acceptance.",
+    "task": "Verify the requested extent, frame range, colorspace, codec, resolution and sound at the intended playback rate from actual evidence. Keep visual checks, technical checks and scoped user decisions separate. Report omissions and file IDs. Never publish externally.",
+    "outputs": [
+      "candidate version and provenance",
+      "technical receipt with exclusions",
+      "playback and creative-review status"
+    ]
+  }
+}

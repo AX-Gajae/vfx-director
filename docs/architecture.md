@@ -1,5 +1,11 @@
 # Architecture
 
+See the [production guide](director.ko.md) for runnable examples.
+
+`config/crew.json` assigns each routed stage to one project agent. `crew.py` resolves an existing skill route and emits a task packet with paths and return fields. `tools/sync_agents.py` generates the matching Codex profiles. Skill validation rejects role or profile drift.
+
+`tools/sample_motion.py` samples named Blender markers. `motion.py` measures within the supplied scope. `replay.py` appends a versioned check and a subsequent decision to the same film state. Scoring compares action labels and actor/site/issue triples separately. No provider calls are made in this loop.
+
 ## One route, one stage, one project record
 
 ```text
@@ -14,7 +20,7 @@ current user request + existing film_state.json
 
 `config/workflow.json` is the machine-readable routing catalog. `catalog.py` validates skill metadata
 and local Markdown links. The CLI returns a route; it does not secretly start an agent or render.
-The 12 skills remain the knowledge layer, not 12 compulsory pipeline stages.
+The 13 skills remain the knowledge layer, not 12 compulsory pipeline stages.
 Image-first Higgsfield work can select `image`, `prompt` and `generate` directly.
 `previs` remains an explicit optional route; selecting generation does not imply Blender work.
 The current tabletop compositing order is one-plate scene → per-plate background removal and

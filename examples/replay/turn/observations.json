@@ -1,0 +1,84 @@
+{
+  "target": "turn-v1",
+  "sha256": "7de318b3f87911b83f82ab15a35d81115d051954ddee26c70a1e1014f47dc4d7",
+  "preserve": [
+    "camera angle",
+    "turn duration"
+  ],
+  "references": [
+    {
+      "id": "board",
+      "source": "synthetic pose board",
+      "origin": "supplied",
+      "locator": "pose B",
+      "observed": "left sole planted before release",
+      "choice": "use",
+      "reason": "defines transfer order"
+    }
+  ],
+  "tools": [
+    {
+      "tool": "synthetic fixture",
+      "method": "Read contiguous points from pose.json by actor and frame",
+      "status": "success",
+      "result": "Positions available. Mesh and camera are absent."
+    }
+  ],
+  "tracks": [
+    {
+      "actor": "dancer",
+      "site": "left-foot",
+      "mode": "plant",
+      "space": "support_local_mm",
+      "limit": 1.5,
+      "frames": [
+        {
+          "frame": 10,
+          "visible": true,
+          "planted": true,
+          "point": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 11,
+          "visible": true,
+          "planted": true,
+          "point": [
+            0.8,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 12,
+          "visible": true,
+          "planted": true,
+          "point": [
+            1.4,
+            0,
+            0
+          ]
+        },
+        {
+          "frame": 13,
+          "visible": true,
+          "planted": true,
+          "point": [
+            2.1,
+            0,
+            0
+          ]
+        }
+      ],
+      "order": {
+        "before": "left settled",
+        "after": "right lifts",
+        "before_frame": 12,
+        "after_frame": 11
+      }
+    }
+  ]
+}

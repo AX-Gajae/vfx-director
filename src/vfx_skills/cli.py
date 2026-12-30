@@ -4,7 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
-from . import catalog, jobs
+from . import catalog, crew, jobs, replay
 
 
 def main():
@@ -17,6 +17,12 @@ def main():
     route.add_argument("backend", choices=["blender", "higgsfield", "hybrid"])
     route.add_argument("stage")
     route.add_argument("--specialist", action="append", default=[])
+    dispatch = commands.add_parser("crew", help="Read-only agent and skill handoff")
+    dispatch.add_argument("backend")
+    dispatch.add_argument("stage")
+    dispatch.add_argument("--specialist", action="append", default=[])
+    dispatch.add_argument("--state", type=Path)
+    replay.add_commands(commands)
     job = commands.add_parser("job").add_subparsers(dest="action", required=True)
     prepare = job.add_parser("prepare")
     prepare.add_argument("run")
@@ -37,6 +43,10 @@ def main():
             result = catalog.validate()
         elif args.command == "route":
             result = catalog.route(args.backend, args.stage, args.specialist)
+        elif args.command == "crew":
+            result = crew.handoff(args.backend, args.stage, args.specialist, args.state)
+        elif args.command == "review":
+            result = replay.run(args)
         elif args.action == "prepare":
             result = jobs.prepare(args.request.resolve(), args.run)
         elif args.action == "approve":

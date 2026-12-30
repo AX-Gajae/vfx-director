@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "revision": 0,
+  "updated_at": null,
+  "brief": {
+    "request": "Plant the left foot before the right lift during a turn.",
+    "request_source": "synthetic storyboard",
+    "deliverable": "motion preview",
+    "duration_seconds": null,
+    "fps": 24,
+    "resolution": null,
+    "audio": null
+  },
+  "stage": "review",
+  "current": {
+    "reference": null,
+    "scene": null,
+    "candidate": "turn-v1"
+  },
+  "artifacts": [
+    {
+      "id": "turn-v1",
+      "path": "pose.json",
+      "sha256": "7de318b3f87911b83f82ab15a35d81115d051954ddee26c70a1e1014f47dc4d7",
+      "kind": "synthetic pose export"
+    }
+  ],
+  "checks": [],
+  "decisions": [],
+  "changes": [],
+  "runs": [],
+  "budget": null,
+  "open_issues": [],
+  "next_action": null,
+  "backend": "blender"
+}

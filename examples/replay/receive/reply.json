@@ -1,0 +1,27 @@
+{
+  "target": "receive-v1",
+  "sha256": "bf9ef3e19241b977ea7a91b84197cfdef0c5af0c59dd07e9ed05dbce3a35d93b",
+  "source": "simulated reviewer",
+  "scope": "preview only",
+  "action": "revise",
+  "keep": [
+    "hand rise onset"
+  ],
+  "change": [
+    "relax the wrist",
+    "delay the gaze shift"
+  ],
+  "rationale": "the wrist folds and the eyes anticipate the movement",
+  "cues": [
+    [
+      "carrier",
+      "right-wrist",
+      "wrist_bend"
+    ],
+    [
+      "carrier",
+      "eyes",
+      "gaze_timing"
+    ]
+  ]
+}

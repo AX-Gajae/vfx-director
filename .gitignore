@@ -1,5 +1,10 @@
 # Publish a small, explicit source surface. Production data never enters Git.
 /*
+!/.codex/
+/.codex/*
+!/.codex/agents/
+/.codex/agents/*
+!/.codex/agents/vfx_*.toml
 !/.gitignore
 !/.gitattributes
 !/README.md

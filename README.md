@@ -1,6 +1,6 @@
 <div align="center">
 
-# VFX Skills
+# VFX Director
 
 **작은 세계에, 설득력 있는 움직임을.**
 
@@ -9,12 +9,12 @@ Blender와 생성형 영상 도구를 연결해 검수 가능한 결과물로 �
 
 <p>
   <img alt="Python 3.10 이상" src="https://img.shields.io/badge/Python-3.10%2B-3978a8?style=flat-square">
-  <img alt="12 specialist skills" src="https://img.shields.io/badge/Specialist_skills-12-c49b53?style=flat-square">
+  <img alt="13 specialist skills" src="https://img.shields.io/badge/Specialist_skills-13-c49b53?style=flat-square">
   <img alt="Reference first" src="https://img.shields.io/badge/Workflow-Reference_first-246b69?style=flat-square">
   <img alt="Source workspace" src="https://img.shields.io/badge/Workspace-Source-475569?style=flat-square">
 </p>
 
-[시작하기](#quick-start) · [제작 흐름](#workflow) · [스킬 12개](#skills) · [Kimodo 현황](#kimodo) · [실행 가이드](#generation) · [문서](#docs)
+[에이전트와 판단 재현](docs/director.ko.md) · [시작하기](#quick-start) · [제작 흐름](#workflow) · [스킬 13개](#skills) · [Kimodo 현황](#kimodo) · [실행 가이드](#generation) · [문서](#docs)
 
 <img src="docs/assets/readme/hero.svg" width="100%" alt="VFX Skills 시스템 지도: 현재 요청과 기존 기록에서 Blender, Higgsfield, Hybrid 경로를 선택하고 실제 후보 검수와 기술 납품으로 연결합니다.">
 
@@ -24,8 +24,30 @@ Blender와 생성형 영상 도구를 연결해 검수 가능한 결과물로 �
 
 ---
 
-> **이 저장소는 영상 생성 모델이나 물리엔진 자체가 아닙니다.**
-> Codex가 읽는 **제작 스킬 12개**, 현재 작업의 **라우팅 설정**, Higgsfield의 유료 제출을 관리하는 **Python 실행기**를 담고 있습니다. 원본 영상·모델·Blender 장면·계정 정보는 로컬에 분리합니다.
+[yc9954/vfx-skills](https://github.com/yc9954/vfx-skills)에서 포크한 제작 워크스페이스입니다. **에이전트 8개와 스킬 13개**를 현재 작업에 맞춰 연결합니다. 레퍼런스 선택부터 프레임 검수와 실제 수정 요청까지 한 숏의 판단 근거를 따라갈 수 있습니다.
+
+## 1분 데모
+
+Python 3.10 이상으로 저장소 루트에서 실행하세요. 외부 계정이나 Blender 없이 합성 예제 두 개를 검수합니다.
+
+```sh
+python tools/replay_demo.py
+```
+
+| 예제 | 검수 결과 | 다음 작업 |
+| --- | --- | --- |
+| 발을 딛고 돌기 | 왼발 지지가 늦고 고정점이 2.1 mm 움직임 | 카메라를 유지하고 지지 순서와 발 밀림 수정 |
+| 레버 받기 | 손목 꺾임은 감지했지만 시선 타이밍은 놓침 | 손을 올리는 시점은 보존하고 손목과 시선을 따로 검토 |
+
+이 데모에서 비교하는 대상은 **합성 좌표와 모의 피드백**입니다. 개인의 실제 판단 정확도를 측정한 결과는 아닙니다.
+
+```sh
+python vfx.py crew blender review --specialist human_motion --specialist decision --state examples/replay/turn/film_state.json
+```
+
+`crew`는 담당 에이전트, 읽을 스킬 경로, 입력 버전, 다음 단계에 전달할 내용을 출력합니다. 이 예제는 `vfx_reviewer`에 동작 인과관계·인체 역학·판단 재현 스킬을 연결합니다. 에이전트 실행과 유료 작업은 자동으로 시작하지 않습니다.
+
+[역할별 인계와 실제 장면 사용법](docs/director.ko.md) · [에이전트 구성](config/crew.json) · [스킬 경로](config/workflow.json) · [검수용 예제](examples/replay)
 
 ## 한눈에 보는 네 가지 역할
 
@@ -74,6 +96,7 @@ Blender와 생성형 영상 도구를 연결해 검수 가능한 결과물로 �
 
 **사용할 수 있는 기능**
 
+- Blender 마커에서 발·손목 좌표 추출, 프레임 선후관계 검사, 예측과 후속 피드백의 항목별 대조.
 - 스킬 등록, 단계별 라우팅, 메타데이터·로컬 링크 검사.
 - 도구 설치 경로 탐색과 공백이 포함된 체크아웃 경로 처리.
 - Higgsfield 요청 준비 → 견적 → 승인 기록 → 1회 제출 → 상태 조회.
@@ -94,11 +117,11 @@ Blender와 생성형 영상 도구를 연결해 검수 가능한 결과물로 �
 
 ### 1 · 저장소 열기
 
-기존 환경에서는 **`VFX Skills` 폴더**를 엽니다. 새 환경에서는 저장소를 클론합니다.
+기존 환경에서는 **`vfx-director` 폴더**를 엽니다. 새 환경에서는 저장소를 클론합니다.
 
 ```sh
-git clone https://github.com/yc9954/vfx-skills.git "VFX Skills"
-cd "VFX Skills"
+git clone https://github.com/AX-Gajae/vfx-director.git vfx-director
+cd vfx-director
 ```
 
 Python **3.10 이상**이 필요합니다. 아래 `python3`가 그 버전을 가리키지 않으면 `python3.12` 등 설치된 명령으로 바꿉니다.
@@ -114,6 +137,8 @@ python3 vfx.py skills validate
 > `doctor`의 경로 발견은 **GPU·인증·렌더 성공 확인이 아닙니다.** 로그인·업로드·렌더·유료 생성도 수행하지 않습니다.
 
 ### 2 · Codex에 스킬 연결하기
+
+이 저장소를 프로젝트로 열면 [에이전트 정의](.codex/agents)와 `crew`가 가리키는 스킬 파일을 함께 사용할 수 있습니다. 다른 작업 폴더에서도 전역 스킬로 사용하려는 경우에만 아래 설치 도구를 사용하세요. Windows에서 심볼릭 링크 생성 권한이 없으면 프로젝트 안에서 직접 읽는 방법을 사용하세요.
 
 ```sh
 # 변경 계획만 확인
@@ -287,7 +312,7 @@ python3 vfx.py route hybrid prompt --specialist acting --specialist food
 
 <a id="skills"></a>
 
-## 12개의 제작 스킬
+## 13개의 제작 스킬
 
 스킬은 모든 작업에서 순서대로 실행하는 체크리스트가 아닙니다. **현재 단계의 담당 스킬과 필요한 전문 지식만** 읽습니다.
 
@@ -304,6 +329,7 @@ python3 vfx.py route hybrid prompt --specialist acting --specialist food
 | 3D 동작 제작 | [blender-contact-animation](skills/blender-contact-animation/SKILL.md) | 리그·보행·접촉·소품 상호작용, 조건부 Kimodo 활용 |
 | 생성 모델 전달 | [blender-seedance-handoff](skills/blender-seedance-handoff/SKILL.md) | 가이드·레퍼런스·프롬프트를 지원 입력과 예산에 연결 |
 | 자연스러움 검수 | [animation-causality-review](skills/animation-causality-review/SKILL.md) | 순간 등장·관통·미끄러짐·연속성·연기 결함 검토 |
+| 판단 재현 | [shot-decision-replay](skills/shot-decision-replay/SKILL.md) | 레퍼런스 선택, 시점별 예측과 실제 피드백 대조, 수정 범위 인계 |
 | 렌더·납품 | [film-render-delivery](skills/film-render-delivery/SKILL.md) | 승인된 렌더 실행, 진행 확인, 인코딩·기술 검증 |
 
 각 스킬의 `SKILL.md`는 진입점입니다. 상세 지식은 `references/`, 서식은 `assets/`, 보조 코드는 `scripts/`에 둡니다. 모든 스킬이 이 폴더를 전부 가지는 것은 아닙니다.
@@ -321,19 +347,24 @@ python3 vfx.py route hybrid prompt --specialist acting --specialist food
 ## 저장소 구조와 기록
 
 ```text
-VFX Skills/
+vfx-director/
 ├── README.md                      # 시작점과 현재 지원 범위
 ├── AGENTS.md                      # 에이전트 작업 규칙
 ├── NOTICE.md                      # 출처와 라이선스 경계
 ├── vfx.py                         # 소스 체크아웃용 진입점
 ├── pyproject.toml
+├── .codex/agents/                 # Codex 프로젝트 에이전트 8개
+├── config/crew.json               # 단계별 담당자와 인계 항목
 ├── config/workflow.json           # 경로·단계·전문 스킬 매핑
 ├── src/vfx_skills/
 │   ├── runtime.py                 # 경로, 해시, 원자적 JSON 기록
 │   ├── catalog.py                 # 스킬 검사, 라우팅, 도구 탐색
+│   ├── crew.py                    # 스킬과 에이전트 연결
+│   ├── motion.py                  # 프레임과 관절 측정
+│   ├── replay.py                  # 예측과 피드백 기록 및 비교
 │   ├── jobs.py                    # Higgsfield 요청·승인·1회 제출
 │   └── cli.py                     # 명령 인터페이스
-├── skills/                        # 스킬 12개와 참조·보조 코드
+├── skills/                        # 스킬 13개와 참조·보조 코드
 ├── examples/                      # 개인정보 없는 설정 예시
 ├── tests/                         # 오프라인 회귀 테스트
 ├── tools/                         # 설치·이관·정리·게시 전 검사
@@ -350,7 +381,7 @@ VFX Skills/
 
 ### 한 프로젝트에는 하나의 작업 기록
 
-기존 `film_state.json`이나 같은 역할의 장부를 재사용합니다. 공통 CLI가 별도 프로젝트 DB를 만들거나 기존 기록을 자동 동기화하지는 않습니다.
+기존 `film_state.json`이나 같은 역할의 장부를 재사용합니다. `review forecast`와 `review feedback`은 지정한 JSON의 버전을 확인한 뒤 검사와 피드백을 각각 기록합니다.
 
 - **프로젝트 기록:** 요청, 장면·후보 버전, 검사, 사용자 결정, 남은 문제와 다음 행동.
 - **실행 영수증:** 개별 요청의 해시, 견적, 승인 출처, 제출 시도, 작업 ID와 응답.
@@ -546,7 +577,7 @@ python3 skills/miniature-film-director/scripts/test_compose_seat_tiles.py
 
 검증 범위에는 공백 경로·다른 작업 디렉터리·체크아웃 이동, 요청·계정 변경, 견적 상승, 잘못된 입력, 중복 시도, 불명확한 제출과 중단된 시도 기록이 포함됩니다.
 
-유료 API는 모킹합니다. **실제 유료 생성·GPU 렌더·Kimodo 추론·시각적 품질을 이 테스트로 검증한 것은 아닙니다.** Blender 전용 관절 감사 테스트도 별도 환경이 필요하며 위 43개에 포함되지 않습니다.
+유료 API는 모킹합니다. **실제 유료 생성·GPU 렌더·Kimodo 추론·시각적 품질을 이 테스트로 검증한 것은 아닙니다.** Blender 전용 관절 감사 테스트도 별도 환경이 필요하며 공통 검사와 별도로 실행합니다.
 
 GitHub Actions는 현재 미등록입니다. 게시 계정에 `workflow` 권한이 없어 [CI 템플릿](tools/ci.template.yml)만 보관했습니다. Python 3.10/3.12 매트릭스는 실행 계획이지 CI 통과 기록이 아닙니다. 실제 등록 시 권한과 `.gitignore`·게시 허용 경로를 함께 검토해야 합니다.
 

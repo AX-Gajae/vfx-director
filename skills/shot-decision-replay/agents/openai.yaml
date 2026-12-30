@@ -1,0 +1,4 @@
+interface:
+  display_name: "Shot Decision Replay"
+  short_description: "Trace shot evidence and compare predicted feedback"
+  default_prompt: "Use $shot-decision-replay to explain a shot revision from frame evidence and compare the forecast with later feedback."

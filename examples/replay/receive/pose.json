@@ -1,0 +1,63 @@
+{
+  "fixture": "synthetic pose data, not a video",
+  "actor": "carrier",
+  "frames": [
+    {
+      "frame": 21,
+      "visible": true,
+      "elbow": [
+        0,
+        0,
+        0
+      ],
+      "wrist": [
+        12,
+        0,
+        0
+      ],
+      "palm": [
+        17,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": 22,
+      "visible": true,
+      "elbow": [
+        0,
+        0,
+        0
+      ],
+      "wrist": [
+        12,
+        0,
+        1
+      ],
+      "palm": [
+        16,
+        0,
+        4
+      ]
+    },
+    {
+      "frame": 23,
+      "visible": true,
+      "elbow": [
+        0,
+        0,
+        0
+      ],
+      "wrist": [
+        12,
+        0,
+        2
+      ],
+      "palm": [
+        8,
+        0,
+        5
+      ]
+    }
+  ]
+}

@@ -1,5 +1,9 @@
 # Sources and rights
 
+VFX Director is derived from [yc9954/vfx-skills](https://github.com/yc9954/vfx-skills/tree/c3e8afb5c282ee07596552fc5fff0184b876aa6c).
+The agent profiles, decision replay skill, motion sampler, synthetic examples and review code are additions in this fork.
+The original history and individual notices are preserved.
+
 This repository separates reusable workflow code from local production assets.
 It does not grant rights to redistribute the user's references, generated assets, models or motion data.
 
@@ -13,7 +17,7 @@ Local tabletop/projection and safety adaptations are identified there and in the
 
 ## Local skills and code
 
-The other ten VFX skills and the orchestration utilities are consolidated from the user's local workflow
+The ten other upstream VFX skills and the orchestration utilities are consolidated from the user's local workflow
 and edits for this project. No new blanket open-source license is granted by this restructuring.
 Publishing this source does not relicense third-party materials. Review their applicable
 terms before including or redistributing assets outside this source surface.

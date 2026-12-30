@@ -23,13 +23,23 @@ class PublishTests(unittest.TestCase):
         self.assertIn("binary file", check("docs/movie.mp4", b"\0data"))
         self.assertIn("symlink/submodule is not publishable", check("skills/example", b"elsewhere", "120000"))
 
+    def test_project_profile_boundary(self):
+        check = module("check_publish").violations
+        data = b'developer_instructions = "Review"'
+        self.assertFalse(check(".codex/agents/vfx_test.toml", data))
+        self.assertIn("non-source path", check(".codex/config.toml", data))
+        self.assertIn("non-source path", check(".codex/agents/other.toml", data))
+        for sep in (b"/", b"\\", b"\\\\"):
+            path = sep.join([b"X:", b"Users", b"someone", b"work"])
+            self.assertIn("machine_path", check("src/test.py", path))
+
     def test_python_paths_with_spaces(self):
         migrate = module("migrate_legacy_paths")
         before = 'from pathlib import Path\np = Path("/old/root/some file")\n'
         after = migrate.transform_python(before, "/old/root", "/new/VFX Skills/.local/legacy")
         namespace = {}
         exec(after, namespace)
-        self.assertEqual(str(namespace["p"]), "/new/VFX Skills/.local/legacy/some file")
+        self.assertEqual(namespace["p"].as_posix(), "/new/VFX Skills/.local/legacy/some file")
 
     def test_shell_paths_stay_quoted(self):
         # zsh is a macOS maintenance dependency, not needed by Linux runtime/CI.

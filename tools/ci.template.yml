@@ -20,6 +20,7 @@ jobs:
         run: |
           python -m unittest discover -s tests -v
           python vfx.py skills validate
+          python tools/replay_demo.py
           python tools/check_publish.py
           python skills/blender-contact-animation/scripts/test_phrase_timing.py
       - name: Execute from another working directory

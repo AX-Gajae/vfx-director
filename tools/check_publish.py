@@ -12,14 +12,18 @@ RULES = {
     "private_key": rb"-----BEGIN (?:RSA |OPENSSH |EC )?PRIVATE KEY-----",
     "provider_token": rb"\b(?:hf_|tsk_|ghp_|github_pat_|sk-proj-)[A-Za-z0-9_-]{20,}",
     "signed_url": rb"[?&](?:X-Amz-Signature|Signature|access_token)=[A-Za-z0-9%_-]{20,}",
-    "machine_path": rb"/Users/[A-Za-z0-9_.-]+/|C:\\\\Users\\\\",
+    "machine_path": rb"/Users/[A-Za-z0-9_.-]+/|[a-zA-Z]:[\\/]+Users[\\/]+",
 }
 
 
 def violations(path, data, mode="100644"):
     failures = []
     parts = Path(path).parts
-    if not parts or (len(parts) == 1 and path not in ROOT_FILES) or (len(parts) > 1 and parts[0] not in ALLOWED):
+    agent = re.fullmatch(r"\.codex/agents/vfx_[a-z_]+\.toml", path)
+    if agent:
+        if b"developer_instructions = " not in data:
+            failures.append("invalid agent profile")
+    elif not parts or (len(parts) == 1 and path not in ROOT_FILES) or (len(parts) > 1 and parts[0] not in ALLOWED):
         failures.append("non-source path")
     if any(part in {".local", ".secrets", "node_modules", "__pycache__"} or part.startswith(".env") for part in parts):
         failures.append("private/cache path")

@@ -1,6 +1,6 @@
 # Working rules
 
-- This is the canonical **VFX Skills** source workspace. Read README and route only the current stage.
+- This is **VFX Director**, a fork of yc9954/vfx-skills. Read README and route only the current stage.
 - Never hardcode a user's home path. Resolve from `__file__`, explicit configuration, or tool discovery.
   The repository name contains a space: subprocesses must use argument arrays; quote shell paths.
 - `.local/legacy` contains private historical projects, not publishable source. Inspect narrowly when needed.
@@ -21,3 +21,17 @@
 - Before commit: run tests, skill validation, and `tools/check_publish.py` after staging.
   Stage explicit source directories; never force-add `.local`, raw media or secrets.
 - Report what was actually verified. GPU discovery, job success and physical/acting quality are separate facts.
+
+## Production handoffs
+
+- Run `python vfx.py crew BACKEND STAGE [--specialist NAME] [--state PATH]` for the current request.
+  Read only the returned skill paths and relevant references. Use the named role's task and return fields.
+  If delegation is requested and available, send that packet to the matching project agent.
+  Otherwise perform the same role directly. Only the parent edits the production state.
+- For a prediction request use review with the decision specialist. Keep later replies, known answers
+  and future edits out of the input. Use feedback only after the prediction is frozen. Never infer
+  approval from a prediction, a scoped preference or the absence of reported defects.
+- Keep project media and measurements in an ignored private folder. Use synthetic fixtures for tests.
+  Inspect before writing. See [the production guide](docs/director.ko.md) for the state contract.
+- Change stage ownership in config/crew.json, regenerate with tools/sync_agents.py, then validate.
+  Do not hand-edit generated profiles or add permission overrides.

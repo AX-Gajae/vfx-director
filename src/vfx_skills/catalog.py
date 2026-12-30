@@ -30,7 +30,7 @@ def validate():
         if not path.is_file():
             failures.append(f"Missing skill: {name}")
             continue
-        text = path.read_text()
+        text = path.read_text(encoding='utf-8')
         if not text.startswith("---\n") or "\n---\n" not in text[4:]:
             failures.append(f"Invalid frontmatter: {name}")
             continue
@@ -40,7 +40,7 @@ def validate():
         if not (path.parent / "agents/openai.yaml").is_file():
             failures.append(f"Missing agent metadata: {name}")
     for doc in (base / "skills").rglob("*.md"):
-        for link in re.findall(r"\]\(([^\s)]+)\)", doc.read_text()):
+        for link in re.findall(r"\]\(([^\s)]+)\)", doc.read_text(encoding='utf-8')):
             if re.match(r"(?:[a-zA-Z]+:|#)", link):
                 continue
             target = unquote(link.split("#", 1)[0])
@@ -51,6 +51,8 @@ def validate():
             for name in names:
                 if name not in config["skills"]:
                     failures.append(f"Unknown routed skill: {name}")
+    from .crew import validate_profiles
+    failures.extend(validate_profiles(config))
     return {"skills": len(config["skills"]), "passed": not failures, "failures": failures}
 
 

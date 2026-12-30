@@ -1,0 +1,46 @@
+{
+  "fixture": "synthetic pose data, not a video",
+  "actor": "dancer",
+  "frames": [
+    {
+      "frame": 10,
+      "visible": true,
+      "planted": true,
+      "point": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": 11,
+      "visible": true,
+      "planted": true,
+      "point": [
+        0.8,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": 12,
+      "visible": true,
+      "planted": true,
+      "point": [
+        1.4,
+        0,
+        0
+      ]
+    },
+    {
+      "frame": 13,
+      "visible": true,
+      "planted": true,
+      "point": [
+        2.1,
+        0,
+        0
+      ]
+    }
+  ]
+}

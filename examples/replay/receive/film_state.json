@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "revision": 0,
+  "updated_at": null,
+  "brief": {
+    "request": "Lead the lever response with the hands. Keep the transfer readable.",
+    "request_source": "synthetic storyboard",
+    "deliverable": "motion preview",
+    "duration_seconds": null,
+    "fps": 24,
+    "resolution": null,
+    "audio": null
+  },
+  "stage": "review",
+  "current": {
+    "reference": null,
+    "scene": null,
+    "candidate": "receive-v1"
+  },
+  "artifacts": [
+    {
+      "id": "receive-v1",
+      "path": "pose.json",
+      "sha256": "bf9ef3e19241b977ea7a91b84197cfdef0c5af0c59dd07e9ed05dbce3a35d93b",
+      "kind": "synthetic pose export"
+    }
+  ],
+  "checks": [],
+  "decisions": [],
+  "changes": [],
+  "runs": [],
+  "budget": null,
+  "open_issues": [],
+  "next_action": null,
+  "backend": "blender"
+}

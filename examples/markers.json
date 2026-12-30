@@ -1,0 +1,45 @@
+{
+  "target": "turn-v1",
+  "range": [
+    10,
+    13
+  ],
+  "mm_per_unit": 1000,
+  "references": [],
+  "preserve": [
+    "shot duration"
+  ],
+  "tracks": [
+    {
+      "actor": "dancer",
+      "site": "left-foot",
+      "mode": "plant",
+      "limit": 1.5,
+      "planted_range": [
+        10,
+        13
+      ],
+      "markers": {
+        "point": "Heel.L",
+        "support": "Stage"
+      },
+      "order": {
+        "before": "left settled",
+        "after": "right lifts",
+        "before_frame": 12,
+        "after_frame": 11
+      }
+    },
+    {
+      "actor": "carrier",
+      "site": "right-wrist",
+      "mode": "wrist",
+      "limit": 90,
+      "markers": {
+        "elbow": "Elbow.R",
+        "wrist": "Wrist.R",
+        "palm": "Palm.R"
+      }
+    }
+  ]
+}
