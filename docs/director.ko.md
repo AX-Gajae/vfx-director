@@ -12,7 +12,7 @@ python vfx.py crew blender review --specialist human_motion --specialist decisio
 python vfx.py review inspect examples/replay/turn/film_state.json examples/replay/turn/observations.json
 ```
 
-첫 명령은 임시 폴더에 입력만 복사한다. 예측을 기록한 뒤 모의 답변을 복사해 비교하고 임시 폴더를 정리한다. 나머지 두 명령은 읽기 전용이다. 결과의 `read`는 담당자가 읽을 파일, `return_fields`는 인계할 내용이다.
+첫 명령은 임시 폴더에 합성 입력과 미리 작성한 예측을 복사한다. 예측을 기록한 뒤 모의 답변을 복사해 비교하고 임시 폴더를 정리한다. 나머지 두 명령은 읽기 전용이다. 결과의 `read`는 담당자가 읽을 파일, `return_fields`는 인계할 내용이다.
 
 | 합성 숏 | 관측과 판단 | 모의 피드백을 대조하면 |
 | --- | --- | --- |
@@ -99,16 +99,15 @@ python skills/animation-causality-review/scripts/compare_motion.py before.mp4 af
 
 ```sh
 python vfx.py review inspect .local/film_state.json .local/observations.json
-python vfx.py review forecast .local/film_state.json .local/observations.json --revision 0
+python vfx.py review forecast .local/film_state.json .local/observations.json --prediction .local/prediction.json --revision 0
 python vfx.py crew blender feedback --state .local/film_state.json
 # 실제 피드백을 받은 뒤에만 실행
-python vfx.py review feedback .local/film_state.json .local/reply.json --revision 1
+python vfx.py review feedback .local/film_state.json .local/scoped-reply.json --revision 1
 python vfx.py review score .local/film_state.json
 ```
 
 숫자는 읽은 상태의 `revision`을 사용한다. 기록 시마다 1씩 증가한다. 쓰기 충돌이 나면 최신 상태를 다시 읽는다. 잠금 파일이 남아 있으면 기존 작성자가 종료됐는지 확인한다. 단일 작업 폴더의 협력적 잠금이며 다른 장치 간 동시 편집을 통제하지 않는다.
 
-1. `forecast`는 관측치와 규칙으로 수정·유지·추가 확인을 분류하고 `checks`에 고정한다. 범위가 제한된 검사다. 무결성 값은 우발적인 변경을 찾는다. 권한이나 검토 시점을 인증하지 않는다.
-2. `feedback`은 [출처와 범위를 표시한 답변](../examples/replay/turn/reply.json)을 별도 `decisions`에 추가한다. 일부만 수정해도 `revise`로 기록하고 `keep`에 유지할 부분을 남긴다. 다음 담당자가 수정 범위를 정한다. 생성, 비용 지출, 최종 납품을 승인하지 않는다.
-3. `score`는 응답이 확인된 사례만 비교한다. 행동 일치와 행동 및 배우·부위·쟁점 목록 일치를 따로 센다. 자유 서술의 의미나 수정 방법까지 일치하는지는 사람이 판단한다. 한번 측정한 후보의 비교는 1회다. 변경 시 새 ID와 새 바이트가 필요하다.
-4. 예측 전에 이후 대화·수정본·답변이 들어간 자료를 제외한다. 파일의 자유 서술에 정답이 섞였는지 자동으로 보증할 수 없다. 이미 결론을 아는 이력은 사후 분석으로 표시한다. 샘플이 부족하면 판단을 보류한다.
+1. 검토자는 [세 가지 요청의 예측](../examples/replay/turn/prediction.json)을 등록한다. 예측을 생략하면 기술 기준만 남는다.
+2. 실제 첫 답변을 받으면 기존 예측을 보지 않고 [출처와 범위를 표시한 답변](../examples/replay/turn/scoped-reply.json)을 기록한다. 일부만 수정할 때 유지할 내용도 명시한다.
+3. 채점할 때는 세 요청의 언급 여부와 개별 지시의 일치 여부를 분리한다. 보류와 미응답도 확인한다. [검증 절차와 점수 읽는 법](decision-method.ko.md)을 따른다.

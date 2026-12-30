@@ -1,0 +1,35 @@
+{
+  "target": "receive-v1",
+  "sha256": "bf9ef3e19241b977ea7a91b84197cfdef0c5af0c59dd07e9ed05dbce3a35d93b",
+  "mode": "synthetic",
+  "method": "scripted-example-v2",
+  "scope": "preview only",
+  "lineage": "receive",
+  "presented_at": "2024-01-01T10:00:00Z",
+  "history": [],
+  "audience": {
+    "integrated_1x": false,
+    "observation": "Synthetic points only. No audience render."
+  },
+  "rationale": "Palm direction changes while the hand rises.",
+  "alternative": "A deliberate pivot or camera occlusion could change the requested repair.",
+  "signals": {
+    "retain": [
+      [
+        "carrier",
+        "hand-rise",
+        "maintain-onset",
+        "approach"
+      ]
+    ],
+    "change": [
+      [
+        "carrier",
+        "right-wrist",
+        "relax",
+        "transfer"
+      ]
+    ],
+    "request_view": null
+  }
+}

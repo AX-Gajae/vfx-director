@@ -1,0 +1,41 @@
+{
+  "target": "turn-v1",
+  "sha256": "7de318b3f87911b83f82ab15a35d81115d051954ddee26c70a1e1014f47dc4d7",
+  "mode": "synthetic",
+  "method": "scripted-example-v2",
+  "scope": "preview only",
+  "lineage": "turn",
+  "presented_at": "2024-01-01T10:00:00Z",
+  "history": [],
+  "audience": {
+    "integrated_1x": false,
+    "observation": "Synthetic points only. No audience render."
+  },
+  "rationale": "A planted point moved before transfer.",
+  "alternative": "A deliberate pivot or camera occlusion could change the requested repair.",
+  "signals": {
+    "retain": [
+      [
+        "camera",
+        "angle",
+        "maintain",
+        "turn"
+      ]
+    ],
+    "change": [
+      [
+        "dancer",
+        "left-foot",
+        "settle-earlier",
+        "before-lift"
+      ],
+      [
+        "dancer",
+        "left-foot",
+        "hold",
+        "through-release"
+      ]
+    ],
+    "request_view": []
+  }
+}

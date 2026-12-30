@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import shutil
 import subprocess
@@ -15,6 +16,14 @@ def run(command):
     if proc.returncode or proc.stderr.strip():
         raise ValueError(proc.stderr[-800:] or f"{command[0]} failed")
     return proc.stdout
+
+
+def fingerprint(path):
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
 def inspect(path):
@@ -57,6 +66,7 @@ def compare(before, after, output, start, end, before_first=1, after_first=1,
         raise ValueError("Both inputs must cover the requested inclusive range")
     if before.samefile(after):
         raise ValueError("Select separate before and after renders")
+    hashes = [fingerprint(before), fingerprint(after)]
     size, fps, left_count = inspect(before)
     right_size, right_fps, right_count = inspect(after)
     if size != right_size or fps != right_fps:
@@ -87,6 +97,9 @@ def compare(before, after, output, start, end, before_first=1, after_first=1,
                    "-r", str(rate), "-fps_mode", "cfr", str(tmp)])
         if inspect(tmp) != ((w * 2, h), rate, count):
             raise ValueError("Decoded output does not preserve every requested pair")
+        if [fingerprint(before), fingerprint(after)] != hashes:
+            raise ValueError("Source changed during comparison")
+        result_hash = fingerprint(tmp)
         with tmp.open("rb") as source, output.open("xb") as dest:
             try:
                 shutil.copyfileobj(source, dest)
@@ -96,6 +109,8 @@ def compare(before, after, output, start, end, before_first=1, after_first=1,
                 output.unlink(missing_ok=True)
                 raise
     return {"left": str(before), "right": str(after), "output": str(output),
+            "sha256": {"before": hashes[0], "after": hashes[1], "pair": result_hash},
+            "speed": "quarter" if quarter else "normal",
             "first_frames": [before_first, after_first], "shot_frames": [start, end],
             "pairs": count, "crop_xywh": [x, y, w, h], "fps": str(rate),
             "scope": "Silent diagnostic only. Check pose, camera match and story in the audience view."}

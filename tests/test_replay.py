@@ -69,7 +69,7 @@ class CrewTests(unittest.TestCase):
 class GeometryTests(unittest.TestCase):
     def test_drift_accumulates_and_both_events_are_tested(self):
         report = motion.diagnose(fixture()["tracks"])
-        self.assertEqual([cue[-1] for cue in report["forecast"]["cues"]], ["event_order", "support_drift"])
+        self.assertEqual([cue[-1] for cue in report["rule_baseline"]["cues"]], ["event_order", "support_drift"])
         self.assertEqual(report["evidence"][0]["issues"][0]["drift_mm"], 2.1)
 
     def test_wrist_counterfactual(self):
@@ -78,13 +78,13 @@ class GeometryTests(unittest.TestCase):
         self.assertGreater(last["bend_deg"], 130)
         self.assertGreater(last["hold_forearm_deg"], 130)
         self.assertLess(last["hold_palm_deg"], 30)
-        self.assertEqual(result["forecast"]["cues"], [["carrier", "right-wrist", "wrist_bend"]])
+        self.assertEqual(result["rule_baseline"]["cues"], [["carrier", "right-wrist", "wrist_bend"]])
 
     def test_support_release_resets_anchor(self):
         t = fixture()["tracks"][0]
         t["frames"][2]["planted"] = False
         del t["order"]
-        self.assertEqual(motion.diagnose([t])["forecast"]["action"], "keep")
+        self.assertEqual(motion.diagnose([t])["rule_baseline"]["action"], "keep")
 
     def test_no_bridging_unknown_cut_or_unseen_event(self):
         for cause in ("skip", "hidden", "projection", "missing"):
@@ -98,13 +98,13 @@ class GeometryTests(unittest.TestCase):
             else:
                 t["limit"] = 10
                 t["order"]["before_frame"] = None
-            self.assertEqual(motion.diagnose([t])["forecast"]["action"], "inspect", cause)
+            self.assertEqual(motion.diagnose([t])["rule_baseline"]["action"], "inspect", cause)
 
     def test_unusable_wrist(self):
         t = fixture("receive")["tracks"][0]
         row = t["frames"][-1]
         row["wrist"] = row["elbow"]
-        self.assertEqual(motion.diagnose([t])["forecast"]["action"], "inspect")
+        self.assertEqual(motion.diagnose([t])["rule_baseline"]["action"], "inspect")
 
     def test_numeric_and_temporal_validation(self):
         for bad in (float("inf"), -1, None, float("nan"), True):
@@ -123,7 +123,7 @@ class GeometryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             motion.diagnose([*tracks, extra])
         extra["actor"] = "partner"
-        self.assertEqual(len(motion.diagnose([*tracks, extra])["forecast"]["cues"]), 4)
+        self.assertEqual(len(motion.diagnose([*tracks, extra])["rule_baseline"]["cues"]), 4)
 
 
 class ReplayTests(unittest.TestCase):
@@ -149,19 +149,23 @@ class ReplayTests(unittest.TestCase):
 
     def test_blind_then_feedback_keeps_disagreement(self):
         before = file_hash(self.state)
-        self.assertEqual(self.call("inspect", self.notes)["forecast"]["action"], "revise")
+        self.assertEqual(self.call("inspect", self.notes)["rule_baseline"]["action"], "revise")
         self.assertEqual(before, file_hash(self.state))
         withheld = self.reply.rename(self.folder / "held-back")
         self.forecast()
         packet = crew.handoff("blender", "feedback", [], self.state)
         self.assertEqual(len(packet["context"]["reviews"]), 1)
+        self.assertNotIn("rule_baseline", json.dumps(packet["context"]))
+        self.assertNotIn("prediction", json.dumps(packet["context"]))
         self.assertEqual(self.call("score")["pending"], 1)
         withheld.rename(self.reply)
         self.call("feedback", self.reply, "--revision", 1)
         score = self.call("score")
-        self.assertEqual(score["action_matches"], 1)
-        self.assertEqual(score["action_and_cues_matches"], 0)
-        self.assertEqual(score["results"][0]["missed"][0][-1], "gaze_timing")
+        with self.assertRaisesRegex(ValueError, "Known feedback"):
+            crew.handoff("blender", "review", ["decision"], self.state)
+        self.assertEqual(score["rule_baseline"]["action_matches"], 1)
+        self.assertEqual(score["rule_baseline"]["action_and_cues_matches"], 0)
+        self.assertEqual(score["rule_baseline"]["results"][0]["missed"][0][-1], "gaze_timing")
         self.assertEqual(read_json(self.state)["next_action"]["keep"], ["hand rise onset"])
         self.call("feedback", self.reply, "--revision", 2, code=2)
 
@@ -171,7 +175,7 @@ class ReplayTests(unittest.TestCase):
         self.assertEqual(replay.score(state)["compared"], 0)
         replay.freeze(state, path, fixture())
         replay.actual(state, path, read_json(path.with_name("reply.json")))
-        self.assertEqual(replay.score(state)["action_and_cues_matches"], 1)
+        self.assertEqual(replay.score(state)["rule_baseline"]["action_and_cues_matches"], 1)
 
     def test_reject_late_prediction_or_wrong_version(self):
         state = read_json(self.state)
@@ -204,7 +208,7 @@ class ReplayTests(unittest.TestCase):
     def test_tamper_detection(self):
         self.forecast()
         data = read_json(self.state)
-        data["checks"][0]["forecast"]["action"] = "keep"
+        data["checks"][0]["rule_baseline"]["action"] = "keep"
         atomic_json(self.state, data)
         self.call("score", code=2)
         with self.assertRaises(ValueError):

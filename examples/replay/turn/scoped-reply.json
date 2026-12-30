@@ -1,0 +1,53 @@
+{
+  "target": "turn-v1",
+  "sha256": "7de318b3f87911b83f82ab15a35d81115d051954ddee26c70a1e1014f47dc4d7",
+  "source": "simulated reviewer",
+  "scope": "preview only",
+  "action": "revise",
+  "keep": [
+    "camera angle"
+  ],
+  "change": [
+    "settle the left foot earlier",
+    "hold it through release"
+  ],
+  "rationale": "the planted foot drifts during the transfer",
+  "cues": [
+    [
+      "dancer",
+      "left-foot",
+      "support_drift"
+    ],
+    [
+      "dancer",
+      "left-foot",
+      "event_order"
+    ]
+  ],
+  "replied_at": "2024-01-01T10:02:00Z",
+  "signals": {
+    "retain": [
+      [
+        "camera",
+        "angle",
+        "maintain",
+        "turn"
+      ]
+    ],
+    "change": [
+      [
+        "dancer",
+        "left-foot",
+        "settle-earlier",
+        "before-lift"
+      ],
+      [
+        "dancer",
+        "left-foot",
+        "hold",
+        "through-release"
+      ]
+    ],
+    "request_view": []
+  }
+}

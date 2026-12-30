@@ -71,3 +71,10 @@ The script decodes local renders to check timing, dimensions and coverage.
 It produces a silent diagnostic. It cannot infer the supplied origins, matching
 cameras, in-image scale, repeated poses or whether a repair made the final cut.
 Check those separately. Keep source media and outputs outside tracked files.
+
+The JSON report includes SHA-256 values for both inputs and the diagnostic output,
+the playback speed and the common frame interval. In a VFX Director checkout,
+place the report in comparison.report in the observation packet for the after
+render. Record camera_matched, retimed and event_alignment beside report.
+The integration checks the three files again. Human annotations establish
+the camera and event correspondence. A paired crop is never an audience pass.

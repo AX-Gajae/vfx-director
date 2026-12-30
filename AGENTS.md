@@ -29,7 +29,9 @@
   If delegation is requested and available, send that packet to the matching project agent.
   Otherwise perform the same role directly. Only the parent edits the production state.
 - For a prediction request use review with the decision specialist. Keep later replies, known answers
-  and future edits out of the input. Use feedback only after the prediction is frozen. Never infer
+  and future edits out of the input. Freeze the independent scoped packet before feedback.
+  Label the first reply without seeing the forecast. Compare after recording.
+  See [the evaluation protocol](docs/decision-method.ko.md). Never infer
   approval from a prediction, a scoped preference or the absence of reported defects.
 - Keep project media and measurements in an ignored private folder. Use synthetic fixtures for tests.
   Inspect before writing. See [the production guide](docs/director.ko.md) for the state contract.

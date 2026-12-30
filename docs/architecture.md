@@ -4,7 +4,7 @@ See the [production guide](director.ko.md) for runnable examples.
 
 `config/crew.json` assigns each routed stage to one project agent. `crew.py` resolves an existing skill route and emits a task packet with paths and return fields. `tools/sync_agents.py` generates the matching Codex profiles. Skill validation rejects role or profile drift.
 
-`tools/sample_motion.py` samples named Blender markers. `motion.py` measures within the supplied scope. `replay.py` appends a versioned check and a subsequent decision to the same film state. Scoring compares action labels and actor/site/issue triples separately. No provider calls are made in this loop.
+`tools/sample_motion.py` samples named Blender markers. `motion.py` measures within the supplied scope. `replay.py` appends a versioned check and a subsequent decision to the same film state. The rule baseline is separate from the optional first-response packet. The decisions module grades retention, edits and requested views with explicit missingness. The [protocol](decision-method.ko.md) describes the versioned contract. No provider calls are made in this loop.
 
 ## One route, one stage, one project record
 

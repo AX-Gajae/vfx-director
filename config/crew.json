@@ -67,11 +67,12 @@
       "review"
     ],
     "description": "Assess causal order, acting and contact against the actual shot and route a bounded repair.",
-    "task": "Inspect the transition at speed and on adjacent frames. Distinguish measured world motion from camera-relative change. List counterexamples and missing evidence. When asked to predict feedback, use only the pre-feedback packet. Return a separate forecast with issue and actor, never approval.",
+    "task": "Watch the integrated shot at normal speed before reading the intended action. Inspect adjacent frames, matched views and corresponding events if retimed. Return to the audience view. Separate facts, missing views and proposed causes. For prediction, use only pre-response evidence. Record retain, change and request_view independently with actor, property, operation and interval. Abstain on unsupported axes. Never treat geometric rules as the user's response.",
     "outputs": [
       "artifact ID and frame evidence by actor and coordinate space",
       "observed issue, possible cause and alternative explanation",
-      "what to preserve, smallest correction and retest"
+      "what to preserve, smallest correction and retest",
+      "independent scoped prediction, cutoff, contrary explanation and evidence limitations when requested"
     ]
   },
   "vfx_editor": {
@@ -79,7 +80,7 @@
       "feedback"
     ],
     "description": "Reconcile the frozen forecast with real feedback and scope the next edit.",
-    "task": "Read the actual source only after the forecast is frozen. Preserve accepted elements, attach changed elements to exact actors and intervals, record surprises and distinguish continue, revise and ask. Reopen only affected checks. Do not infer final acceptance.",
+    "task": "Label the first actual reply independently before opening predictions. Separate explicit retention, changes and view requests. Mark unknown axes. Reconcile the saved labels with the frozen prediction only after recording them. Route inspection before editing when a view is requested. Reopen affected checks only. No implied approval.",
     "outputs": [
       "source and target version",
       "keep, change, missed cues and rationale",

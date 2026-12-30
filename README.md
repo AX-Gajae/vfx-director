@@ -26,6 +26,12 @@ Blender와 생성형 영상 도구를 연결해 검수 가능한 결과물로 �
 
 [yc9954/vfx-skills](https://github.com/yc9954/vfx-skills)에서 포크한 제작 워크스페이스입니다. **에이전트 8개와 스킬 13개**를 현재 작업에 맞춰 연결합니다. 레퍼런스 선택부터 프레임 검수와 실제 수정 요청까지 한 숏의 판단 근거를 따라갈 수 있습니다.
 
+## 사용자 판단을 재현하는 방법
+
+동작 검사, 첫 답변 예측, 실제 작업 결정을 분리합니다. **유지할 것·바꿀 것·더 보고 싶은 화면**을 함께 기록하고, 배우·속성·방향·구간까지 맞았는지 비교합니다. 기술 검사만 실행한 경우에는 사용자 예측 점수를 만들지 않습니다.
+
+[의사결정 검증 절차와 이전 기록 호환성](docs/decision-method.ko.md) · [예측 입력](examples/replay/turn/prediction.json) · [첫 답변 기록](examples/replay/turn/scoped-reply.json)
+
 ## 1분 데모
 
 Python 3.10 이상으로 저장소 루트에서 실행하세요. 외부 계정이나 Blender 없이 합성 예제 두 개를 검수합니다.
@@ -39,7 +45,7 @@ python tools/replay_demo.py
 | 발을 딛고 돌기 | 왼발 지지가 늦고 고정점이 2.1 mm 움직임 | 카메라를 유지하고 지지 순서와 발 밀림 수정 |
 | 레버 받기 | 손목 꺾임은 감지했지만 시선 타이밍은 놓침 | 손을 올리는 시점은 보존하고 손목과 시선을 따로 검토 |
 
-이 데모에서 비교하는 대상은 **합성 좌표와 모의 피드백**입니다. 개인의 실제 판단 정확도를 측정한 결과는 아닙니다.
+데모에는 **합성 좌표, 미리 작성한 예측과 모의 피드백**을 사용합니다. 개인의 실제 판단 정확도를 측정한 결과는 아닙니다.
 
 ```sh
 python vfx.py crew blender review --specialist human_motion --specialist decision --state examples/replay/turn/film_state.json

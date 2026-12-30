@@ -10,6 +10,9 @@ import unittest
 SCRIPT = Path(__file__).resolve().parents[1] / "skills/animation-causality-review/scripts"
 sys.path.insert(0, str(SCRIPT))
 import compare_motion as motion
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from vfx_skills.replay import matched_evidence
+from vfx_skills.runtime import file_hash
 
 
 @unittest.skipUnless(shutil.which("ffprobe") and shutil.which("ffmpeg"), "requires FFmpeg")
@@ -63,6 +66,21 @@ class ComparisonTests(unittest.TestCase):
             with self.subTest(kw=kw), self.assertRaises(ValueError):
                 motion.compare(self.left, bad, self.out, 1, 3)
         self.assertFalse(self.out.exists())
+
+    def test_receipt_does_not_certify_retimed_events(self):
+        report = motion.compare(self.left, self.right, self.out, 1, 3)
+        info = dict(report=report, camera_matched=None, retimed=True)
+        sha = file_hash(self.right)
+        result = matched_evidence(info, sha, self.folder)
+        self.assertEqual(len(result["gaps"]), 2)
+        self.assertEqual(result["scope"], "diagnostic only")
+        info.update(camera_matched=True, event_alignment="align the first release")
+        self.assertFalse(matched_evidence(info, sha, self.folder)["gaps"])
+        with self.assertRaisesRegex(ValueError, "wrong"):
+            matched_evidence(info, file_hash(self.left), self.folder)
+        self.out.write_bytes(b"changed")
+        with self.assertRaisesRegex(ValueError, "changed"):
+            matched_evidence(info, sha, self.folder)
 
     def test_cli_from_separate_directory_and_one_frame(self):
         result = subprocess.run(

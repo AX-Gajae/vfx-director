@@ -77,16 +77,33 @@ def handoff(backend: str, stage: str, specialists=(), state_path: Path | None = 
             raise ValueError("Unknown current artifact ID")
         if stage == "review" and "decision" in specialists:
             # Never hand the reviewer a post-feedback repair plan.
-            for key in ("open_issues", "next_action"):
+            from .replay import current
+            target, sha = current(state, state_path.resolve())
+            if any(d.get("target") == target or target in d.get("targets", []) or d.get("sha256") == sha
+                   for d in state["decisions"]):
+                raise ValueError("Known feedback. Request a retrospective without the blind decision specialist.")
+            for key in ("open_issues", "next_action", "brief"):
                 packet["context"].pop(key)
-            packet["cutoff"] = "Check brief and input versions for later edits before forecasting."
+            packet["context"]["inputs"] = [
+                {k: a[k] for k in ("id", "path", "sha256") if k in a}
+                for a in packet["context"]["inputs"]
+            ]
+            packet["cutoff"] = "Supply a separately dated brief. Exclude later edits and subsequent replies."
         if stage == "feedback":
-            from .replay import current, seal
+            from .replay import METHODS, current, seal
             target, sha = current(state, state_path.resolve())
             packet["context"]["reviews"] = [
                 row for row in state["checks"] if target in row.get("targets", []) and sha == row.get("sha256")
-                and row.get("forecast") and row.get("currency") == "current"
+                and row.get("method") in METHODS and row.get("currency") == "current"
             ]
             if any(row.get("seal") != seal(row) for row in packet["context"]["reviews"]):
                 raise ValueError("Invalid forecast seal. Check the source review.")
+            # Label the real reply without anchoring on expected wording or failed checks.
+            packet["context"]["reviews"] = [
+                {k: row[k] for k in ("id", "target", "sha256", "at")}
+                for row in packet["context"]["reviews"]
+            ]
+            for key in ("open_issues", "next_action", "brief"):
+                packet["context"].pop(key)
+            packet["context"]["inputs"] = [{"id": target, "sha256": sha}]
     return packet

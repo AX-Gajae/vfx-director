@@ -133,7 +133,7 @@ def diagnose(tracks):
     return {
         "evidence": findings,
         "incomplete": incomplete,
-        "forecast": {"action": action, "cues": [list(cue) for cue in cues]},
+        "rule_baseline": {"action": action, "cues": [list(cue) for cue in cues]},
         "retest": [RETEST[code] for code in sorted({c[2] for c in cues})]
                   + (["Collect missing views or evaluated geometry."] if incomplete else []),
     }
