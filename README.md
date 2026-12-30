@@ -47,7 +47,7 @@ python vfx.py crew blender review --specialist human_motion --specialist decisio
 
 `crew`는 담당 에이전트, 읽을 스킬 경로, 입력 버전, 다음 단계에 전달할 내용을 출력합니다. 이 예제는 `vfx_reviewer`에 동작 인과관계·인체 역학·판단 재현 스킬을 연결합니다. 에이전트 실행과 유료 작업은 자동으로 시작하지 않습니다.
 
-[역할별 인계와 실제 장면 사용법](docs/director.ko.md) · [에이전트 구성](config/crew.json) · [스킬 경로](config/workflow.json) · [검수용 예제](examples/replay)
+[수정 전후를 같은 프레임으로 비교하기](docs/director.ko.md#동작-수정-전후-비교) · [역할별 인계와 실제 장면 사용법](docs/director.ko.md) · [에이전트 구성](config/crew.json) · [스킬 경로](config/workflow.json) · [검수용 예제](examples/replay)
 
 ## 한눈에 보는 네 가지 역할
 

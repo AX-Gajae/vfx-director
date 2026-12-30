@@ -30,6 +30,7 @@ geometric pair. Then read all references relevant to that inventory:
 | When present | Required detail |
 |---|---|
 | Disputed object appearances, effect motivation or covered scene edits | Compare the existing [causal staging](../animation-causal-staging/SKILL.md) beat contract if supplied: source, cue, path, result, persistence and full/local coverage. Missing planning does not excuse visible faults. |
+| Before/after, a disputed pose, an unreadable beat or a standalone fix | [Matched motion review](references/matched-motion-review.md) for synchronized views, bounded corrections and the return to the integrated audience shot |
 | Character travel, balance or hands | [Locomotion and acting](references/locomotion-and-acting.md) for physical/body evidence |
 | Character acting, thought/emotional beats, gaze/face, timing, appeal or moving holds | Read the shared [character performance QA](../character-performance-animation/references/performance-qa.md) and applicable performance reference; keep candidate verdict ownership here |
 | Loaded reach/lift/carry/pour, disputed ROM, weight transfer or kinetic chain | Read the shared [motion contract](../human-motion-biomechanics/references/motion-language.md) and affected [joint](../human-motion-biomechanics/references/joint-rom-and-coordination.md), [load](../human-motion-biomechanics/references/load-balance-and-handling.md) or [grasp](../human-motion-biomechanics/references/grasp-and-tool-use.md) reference; keep verdict ownership here |
